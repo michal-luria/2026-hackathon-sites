@@ -1,3 +1,20 @@
+/* Font: IBM Plex Sans, served from this site (assets/fonts, SIL Open Font License)
+   so visitors' browsers never contact Google */
+@font-face {
+  font-family: 'IBM Plex Sans';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('assets/fonts/ibm-plex-sans-latin-400.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'IBM Plex Sans';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('assets/fonts/ibm-plex-sans-latin-600.woff2') format('woff2');
+}
+
 /* Colors — change these to re-theme the whole site */
 :root {
   --ink: #16161D;
@@ -38,6 +55,14 @@ a {
 }
 /* Highlight on hover: pink fill, white text */
 a:hover { background: var(--accent-text); color: #fff; text-decoration-color: var(--accent-text); }
+/* Keyboard users (Tab key) get the same pink highlight, plus an outline */
+a:focus-visible {
+  background: var(--accent-text);
+  color: #fff;
+  text-decoration-color: var(--accent-text);
+  outline: 2px solid var(--accent-text);
+  outline-offset: 2px;
+}
 
 .page { min-height: 100vh; display: flex; flex-direction: column; }
 
@@ -62,6 +87,8 @@ header {
   border-bottom: 1px solid var(--ink);
 }
 .brand { display: flex; flex-direction: column; gap: 2px; }
+/* The name is the page's main heading; keep it looking exactly as before */
+.brand h1 { margin: 0; font-size: var(--fs-xl); font-weight: 600; line-height: 1.1; }
 .name {
   font-weight: 600;
   font-size: var(--fs-xl);
@@ -69,7 +96,7 @@ header {
   letter-spacing: -0.01em;
   text-decoration: none;
 }
-.name:hover { background: none; color: var(--ink); }
+.name:hover, .name:focus-visible { background: none; color: var(--ink); }
 .tagline { color: var(--muted); }
 
 /* Tabs: text sits flush with the right edge */
@@ -156,15 +183,15 @@ h2 {
 }
 .card-body { display: flex; flex-direction: column; gap: 6px; }
 .card-title { font-weight: 600; line-height: 1.3; }
-a.card:hover { background: none; color: var(--ink); }
+a.card:hover, a.card:focus-visible { background: none; color: var(--ink); }
 /* Quieter hover for Selected work: pink underline on the title, slight fade on the image */
-a.card:hover .card-title {
+a.card:hover .card-title, a.card:focus-visible .card-title {
   text-decoration: underline;
   text-decoration-color: var(--accent);
   text-decoration-thickness: 1px;
   text-underline-offset: 3px;
 }
-a.card:hover .card-thumb { opacity: .85; }
+a.card:hover .card-thumb, a.card:focus-visible .card-thumb { opacity: .85; }
 .card-meta { font-size: var(--fs-sm); color: var(--muted); }
 
 /* Research */
