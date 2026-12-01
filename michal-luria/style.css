@@ -157,17 +157,46 @@ h2 {
 .card-body { display: flex; flex-direction: column; gap: 6px; }
 .card-title { font-weight: 600; line-height: 1.3; }
 a.card:hover { background: none; color: var(--ink); }
-a.card:hover .card-title { background: var(--accent-text); color: #fff; }
+/* Quieter hover for Selected work: pink underline on the title, slight fade on the image */
+a.card:hover .card-title {
+  text-decoration: underline;
+  text-decoration-color: var(--accent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+a.card:hover .card-thumb { opacity: .85; }
 .card-meta { font-size: var(--fs-sm); color: var(--muted); }
 
 /* Research */
 .research { display: flex; flex-direction: column; gap: 32px; }
 .topic h2 { margin-bottom: 12px; }
+/* Award note: small outlined ribbon icon before the text */
+.award { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
+.award svg {
+  width: 13px;
+  height: 13px;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.25;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
 
 /* Policy & Press */
-.public-col { display: flex; flex-direction: column; gap: 40px; }
+/* On wide screens: a 2 x 2 grid so Press mentions lines up with Talks & events.
+   On narrow screens the lists stack in page order: Op-eds, Press, Policy, Talks. */
+@media (min-width: 896px) {
+  .public { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 48px; }
+  .public .op-eds { grid-column: 1; grid-row: 1; }
+  .public .policy { grid-column: 2; grid-row: 1; }
+  .public .press  { grid-column: 1; grid-row: 2; }
+  .public .talks  { grid-column: 2; grid-row: 2; }
+  .public > .note { grid-row: 3; }
+}
 .row .where { font-size: var(--fs-sm); color: var(--muted); margin-top: 2px; }
-.list .note { margin-top: 12px; }
+/* End-of-page notes ("Full list on Google Scholar", "More on CDT"): right-aligned under both columns */
+.research > .note, .public > .note { grid-column: 1 / -1; text-align: right; }
 
 footer {
   display: flex;
